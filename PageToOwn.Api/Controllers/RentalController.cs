@@ -3,15 +3,20 @@ using Microsoft.EntityFrameworkCore;
 using PageToOwn.Api.Data;
 using PageToOwn.Api.Models;
 using PageToOwn.Api.Services;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 
 namespace PageToOwn.Api.Controllers;
 
-public record RentRequest(int BookId, string ReaderName);
+public record RentRequest(int BookId);
 
 [ApiController]
+[Authorize]
 [Route("api/[controller]")]
 public class RentalController(AppDbContext context) : ControllerBase
 {
+    private int UserId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
     [HttpPost]
     public async Task<IActionResult> Rent(RentRequest request)
     {
@@ -26,9 +31,9 @@ public class RentalController(AppDbContext context) : ControllerBase
         if (rentedCopies >= book.TotalCopies)
             return BadRequest($"All copies of '{book.Title}' are currently rented out.");
 
-        var name = request.ReaderName.Trim();
-
-        var user = await context.Users.FirstOrDefaultAsync(u => u.Name == name) ?? new Users { Name = name };
+        var user = await context.Users.FindAsync(UserId);
+        if (user == null)
+            return Unauthorized("User not found.");
 
         var rental = new Rental
         {
@@ -46,7 +51,7 @@ public class RentalController(AppDbContext context) : ControllerBase
     [HttpGet]
     public async Task<IActionResult> Get()
     {
-        var rentals = await context.Rentals.Include(r => r.Book).Include(r => r.User).ToListAsync();
+        var rentals = await context.Rentals.Include(r => r.Book).Include(r => r.User).Where(r => r.User.Id == UserId).ToListAsync();
         return Ok(rentals.Select(r =>
         {
             var response = RentalCharges.Calculate(r);
@@ -58,7 +63,7 @@ public class RentalController(AppDbContext context) : ControllerBase
     public async Task<IActionResult> Return(int id)
     {
         var rental = await context.Rentals.FindAsync(id);
-        if (rental == null)
+        if (rental == null || rental.User?.Id != UserId)
             return NotFound($"Rental with Id {id} not found.");
         if (rental.ReturnedAt != null)
             return BadRequest($"Rental with Id {id} has already been returned.");

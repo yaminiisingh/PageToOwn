@@ -17,5 +17,6 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         modelBuilder.Entity<Book>().Property(b => b.Title).IsRequired();
         modelBuilder.Entity<Book>().Property(b => b.Price).HasPrecision(10, 2);
         modelBuilder.Entity<Book>().Property(b => b.RentPerDay).HasPrecision(10, 2);
+        modelBuilder.Entity<Users>().HasIndex(u => u.Email).IsUnique();
     }
 }
