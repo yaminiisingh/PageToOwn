@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PageToOwn.Api.Data;
 using PageToOwn.Api.Models;
+using PageToOwn.Api.Services;
 
 namespace PageToOwn.Api.Controllers;
 
@@ -48,10 +49,8 @@ public class RentalController(AppDbContext context) : ControllerBase
         var rentals = await context.Rentals.Include(r => r.Book).Include(r => r.User).ToListAsync();
         return Ok(rentals.Select(r =>
         {
-            // a started day counts as a full day
-            var days = Math.Max(1, (int)Math.Ceiling(((r.ReturnedAt ?? DateTime.UtcNow) - r.StartedAt).TotalDays));
-            var charge = Math.Min(days * r.Book!.RentPerDay, r.Book.Price);
-            return new { r.Id, r.Book.Title, r.User?.Name, days, charge, owned = charge >= r.Book.Price, r.ReturnedAt };
+            var response = RentalCharges.Calculate(r);
+            return new { r.Id, r.Book?.Title, r.User?.Name, response.Days, response.Charge, owned = response.Charge >= r.Book?.Price, r.ReturnedAt };
         }));
     }
 
