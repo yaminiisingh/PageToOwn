@@ -1,0 +1,6 @@
+@PageToOwn.Api_HostAddress = http://localhost:5293
+
+GET {{PageToOwn.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
