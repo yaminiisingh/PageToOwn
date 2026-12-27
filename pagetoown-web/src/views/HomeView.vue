@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, onMounted } from "vue";
+import {authFetch} from "../api";
 
 const books = ref([]);
 const search = ref("");
@@ -53,11 +54,12 @@ async function rentBook(b) {
   try {
     const readerName = prompt("Enter your name to rent this book:");
     if (!readerName) return;
-    const res = await fetch(`/api/rental`, {
+    const res = await authFetch(`/api/rental`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ bookId: b.id, readerName }),
     });
+    if (res.status === 401) return alert('Please log in first, at /login.')
     if (!res.ok) throw new Error();
     alert(`You rented ${b.title} at ₹${b.rentPerDay} a day.`);
   } catch {
@@ -71,7 +73,6 @@ onMounted(loadBooks);
 <template>
   <div class="page">
     <header>
-      <span class="logo">PageToOwn</span>
       <button @click="showForm = !showForm">
         {{ showForm ? "Close" : "Add book" }}
       </button>
