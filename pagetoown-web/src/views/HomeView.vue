@@ -198,5 +198,5 @@ textarea { width: 100%; font: inherit; }
 .book-enter-from, .book-leave-to { opacity: 0; transform: translateY(12px); }
 .book-enter-active, .book-leave-active { transition: all .3s; }
 @media (prefers-reduced-motion: reduce) { .cover, .book-enter-active, .book-leave-active { transition: none; } }
-select { font: inherit; padding: 10px 12px; border: 1px solid black; border-radius: 12px; background: #fff; }
+select { font: inherit; padding: 10px 12px; border: 1px solid black; border-radius: 12px; background: #fff;}
 </style>
