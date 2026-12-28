@@ -99,13 +99,13 @@ onMounted(loadBooks)
     <div class="tools">
       <input v-model="search" type="search" placeholder="Search by title" aria-label="Search by title" />
       <select v-model="genre" aria-label="Filter by genre">
-  <option value="">All genres</option>
-  <option v-for="g in options('genre')" :key="g">{{ g }}</option>
-</select>
-<select v-model="author" aria-label="Filter by author">
-  <option value="">All authors</option>
-  <option v-for="a in options('author')" :key="a">{{ a }}</option>
-</select>
+        <option value="">All genres</option>
+        <option v-for="g in options('genre')" :key="g">{{ g }}</option>
+      </select>
+      <select v-model="author" aria-label="Filter by author">
+         <option value="">All authors</option>
+         <option v-for="a in options('author')" :key="a">{{ a }}</option>
+      </select>
       <button v-for="f in ['All', 'Available']" :key="f" :class="['chip', { on: filter === f }]" @click="filter = f">{{ f }}</button>
       <button v-if="admin" @click="showForm = !showForm">{{ showForm ? 'Close' : 'Add book' }}</button>
     </div>
@@ -163,7 +163,7 @@ onMounted(loadBooks)
 </template>
 
 <style>
-button { font: inherit; font-weight: 600; background: #f2b33d; color: #172033; border: 0; border-radius: 6px; padding: 9px 16px; cursor: pointer; }
+button { font: inherit; font-weight: 600; background: #f2b33d; color: #172033; border: 0; border-radius: 6px; padding: 9px 16px; cursor: pointer; font-family:cursive}
 input { box-sizing: border-box; font: inherit; padding: 10px 12px; border: 1px solid black; border-radius: 12px; }
 button:focus-visible, input:focus-visible { outline: 3px solid #27457a; outline-offset: 2px; }
 </style>
@@ -180,7 +180,7 @@ h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.15; margin: 0; }
 .add input { width: 100%; }
 ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 36px 28px; margin-top: 32px; }
 li p { margin: 6px 0; }
-.cover { aspect-ratio: 2 / 3; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; padding: 20px 14px 14px 24px; color: #fff; border-radius: 3px 8px 8px 3px; box-shadow: inset 10px 0 0 rgba(0,0,0,.25), 0 6px 14px rgba(23,32,51,.2); transition: transform .25s; overflow-wrap: anywhere; }
+.cover { aspect-ratio: 2 / 3; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; padding: 20px 14px 14px 24px; color: #fff; border-radius: 3px 8px 8px 3px; box-shadow: inset 10px 0 0 rgba(0,0,0,.25), 0 6px 14px rgba(23,32,51,.2); transition: transform .25s; overflow-wrap: anywhere; font-family: cursive;}
 .cover span { font-size: 1.25rem; }
 li:hover .cover { transform: perspective(600px) rotateY(-12deg) translateY(-6px); }
 .out .cover { filter: grayscale(1); opacity: .5; transform: none; }

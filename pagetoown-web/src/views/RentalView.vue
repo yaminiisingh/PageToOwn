@@ -33,7 +33,9 @@ onMounted(load)
     <h2>My Rentals</h2>
     <p v-if="loading">Loading…</p>
     <p v-else-if="error" class="warn">{{ error }}</p>
-    <p v-else-if="!rentals.length">No rentals yet. <RouterLink to="/">Pick a book</RouterLink>.</p>
+    <p class="hint" v-else-if="!rentals.length">No rentals yet.
+    <RouterLink to="/">Pick a book</RouterLink>.
+    </p>
     <article v-for="r in rentals" :key="r.id">
       <div>
         <h3>{{ r.title }}</h3>
@@ -55,4 +57,5 @@ button { font: inherit; font-weight: 600; background: #f2b33d; border: 0; border
 .tag { font-weight: 600; color: #5a6478; }
 .own { color: #1f5c4a; }
 .warn { color: #a1202c; }
+.hint { font-family: cursive}
 </style>

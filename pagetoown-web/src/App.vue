@@ -31,8 +31,8 @@ function logout() {
 @import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Young+Serif&display=swap');
 body { margin: 0; background: #f3f6f8; color: #172033; font: 16px/1.5 Figtree, system-ui, sans-serif; }
 .topbar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 14px 24px; background: #172033; }
-.topbar div { display: flex; gap: 20px; align-items: center; }
+.topbar div { display: flex; gap: 20px; align-items: center; font-family: 'Young Serif', Georgia, serif;  }
 .topbar a { color: #dbe3ee; text-decoration: none; }
-.topbar div a.router-link-exact-active { color: #f2b33d; font-weight: 600; }
-.topbar .brand { font: 1.3rem 'Young Serif', Georgia, serif; color: #fff; }
+.topbar div a.router-link-exact-active { color: #f2b33d; font-weight: 600; font-family: 'Young Serif', Georgia, serif; }
+.topbar .brand { font: 1.6rem 'Young Serif', Georgia, serif; color: #fff; }
 </style>
