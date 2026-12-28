@@ -65,11 +65,19 @@ Open the URL Vite prints (usually http://localhost:5173).
 | POST | `/api/rentals` | Rent a book |
 | POST | `/api/rentals/{id}/return` | Return a book |
 
-## Planned
+## 📚 Documentation
 
-- Login and per-user rentals
+For detailed technical documentation of the project, refer to the [`docs`](./docs/) folder.
+
+The documentation covers:
+
+- **API Documentation:** API endpoints, request/response structures, validations and business logic.
+- **UI Documentation:** Screen descriptions, components, user interactions and workflows.
+- **Database Documentation:** Database schema, tables and relationships.
+- **Architecture:** Application architecture and frontend-to-backend data flow.
+
+## Planned
 - Unit tests for the charge calculation
-- Safe handling of two people renting the last copy at once
 
 ---
 
