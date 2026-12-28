@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PageToOwn.Api.Data;
 using PageToOwn.Api.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace PageToOwn.Api.Controllers;
 
@@ -28,6 +29,7 @@ public class BooksController(AppDbContext context) : ControllerBase
         return Ok(books);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     public async Task<IActionResult> Post(Book book)
     {

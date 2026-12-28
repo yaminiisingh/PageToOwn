@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, onMounted } from "vue";
-import {authFetch} from "../api";
+import {authFetch, isAdmin} from "../api";
 
 const books = ref([]);
 const search = ref("");
@@ -10,6 +10,7 @@ const formError = ref("");
 const showForm = ref(false);
 const emptyBook = () => ({ title: "", price: null, rentPerDay: null });
 const form = ref(emptyBook());
+const admin = ref(isAdmin());
 
 const covers = ["#1f5c4a", "#8c2f39", "#27457a", "#5b3a70"];
 const daysToOwn = (b) => Math.ceil(b.price / b.rentPerDay);
@@ -73,7 +74,7 @@ onMounted(loadBooks);
 <template>
   <div class="page">
     <header>
-      <button @click="showForm = !showForm">
+      <button v-if="admin" @click="showForm = !showForm">
         {{ showForm ? "Close" : "Add book" }}
       </button>
     </header>
