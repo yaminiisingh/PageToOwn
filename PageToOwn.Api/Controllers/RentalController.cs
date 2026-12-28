@@ -20,32 +20,30 @@ public class RentalController(AppDbContext context) : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Rent(RentRequest request)
     {
-        if (await context.Books.AnyAsync(b => b.Id == request.BookId) == false)
-            return NotFound($"Book with Id {request.BookId} not found.");
+        await using var transaction = await context.Database.BeginTransactionAsync();
+        var book = await context.Books.FromSql($"SELECT * FROM Books WITH (UPDLOCK, HOLDLOCK) WHERE Id = {request.BookId}").SingleOrDefaultAsync();
 
-        var book = await context.Books.FindAsync(request.BookId);
         if (book == null)
             return NotFound($"Book with Id {request.BookId} not found.");
 
-        var rentedCopies = await context.Rentals.CountAsync(r => r.BookId == request.BookId && r.ReturnedAt == null);
-        if (rentedCopies >= book.TotalCopies)
-            return BadRequest($"All copies of '{book.Title}' are currently rented out.");
+        var copiesOut = await context.Rentals.CountAsync(r => r.BookId == request.BookId && r.ReturnedAt == null);
 
-        var user = await context.Users.FindAsync(UserId);
-        if (user == null)
-            return Unauthorized("User not found.");
+        if (copiesOut >= book.TotalCopies)
+            return BadRequest($"All copies of '{book.Title}' are currently rented out.");
 
         var rental = new Rental
         {
             BookId = request.BookId,
-            User = user,
+            UserId = UserId,
             StartedAt = DateTime.UtcNow
         };
 
         context.Rentals.Add(rental);
         await context.SaveChangesAsync();
+        await transaction.CommitAsync();
+        return Ok(new { rental.Id });
 
-        return Ok(rental);
+
     }
 
     [HttpGet]
