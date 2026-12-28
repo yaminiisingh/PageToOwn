@@ -10,7 +10,7 @@ An online book rental app. Readers pay per day, and once the rent reaches the bo
 - Rent and return books
 - Multiple copies per book; a book is greyed out when all copies are rented
 - Charge calculation: `min(days × rent per day, price)`
-- "My rentals" page (shows all rentals until login is added)
+- "My rentals" page
 
 ## Tech stack
 
