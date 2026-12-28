@@ -53,7 +53,7 @@ public class RentalController(AppDbContext context) : ControllerBase
         return Ok(rentals.Select(r =>
         {
             var response = RentalCharges.Calculate(r);
-            return new { r.Id, r.Book?.Title, r.User?.Name, response.Days, response.Charge, owned = response.Charge >= r.Book?.Price, r.ReturnedAt };
+            return new { r.Id, r.BookId, r.Book?.Title, r.User?.Name, response.Days, response.Charge, owned = response.Charge >= r.Book?.Price, r.ReturnedAt };
         }));
     }
 
@@ -61,7 +61,7 @@ public class RentalController(AppDbContext context) : ControllerBase
     public async Task<IActionResult> Return(int id)
     {
         var rental = await context.Rentals.FindAsync(id);
-        if (rental == null || rental.User?.Id != UserId)
+        if (rental == null || rental.UserId != UserId)
             return NotFound($"Rental with Id {id} not found.");
         if (rental.ReturnedAt != null)
             return BadRequest($"Rental with Id {id} has already been returned.");

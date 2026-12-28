@@ -7,7 +7,8 @@ public class Book
     public string Author { get; set; } = "";
     public decimal Price { get; set; }
     public decimal RentPerDay { get; set; }
-
+    public string? Summary { get; set; }
+    public string? Genre { get; set; }
     public int TotalCopies { get; set; } = 1;
 
 }

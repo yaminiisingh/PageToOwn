@@ -23,6 +23,8 @@ public class BooksController(AppDbContext context) : ControllerBase
             b.RentPerDay,
             b.TotalCopies,
             b.Author,
+            b.Summary,
+            b.Genre,
             IsAvailable = b.TotalCopies > context.Rentals.Count(r => r.BookId == b.Id && r.ReturnedAt == null)
         }).ToListAsync();
 
