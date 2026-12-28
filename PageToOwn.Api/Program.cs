@@ -33,9 +33,11 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseDefaultFiles();   // serves index.html at /
+app.UseStaticFiles();    // serves the built JS and CSS
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
-
+app.MapFallbackToFile("index.html");   // so refreshing /rentals works
 app.Run();
