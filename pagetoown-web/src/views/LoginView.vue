@@ -31,6 +31,7 @@ async function login() {
     <label>Password <input v-model="password" type="password" required /></label>
     <button>Log in</button>
     <p v-if="error" class="warn">{{ error }}</p>
+    <RouterLink to="/register">New here? Create an account</RouterLink>
   </form>
 </template>
 

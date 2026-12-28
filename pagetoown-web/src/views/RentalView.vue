@@ -30,7 +30,7 @@ onMounted(load)
 
 <template>
   <main class="shelf">
-    <h2>My rentals</h2>
+    <h2>My Rentals</h2>
     <p v-if="loading">Loading…</p>
     <p v-else-if="error" class="warn">{{ error }}</p>
     <p v-else-if="!rentals.length">No rentals yet. <RouterLink to="/">Pick a book</RouterLink>.</p>
